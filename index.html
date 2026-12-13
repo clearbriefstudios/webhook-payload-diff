@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Payload Diff</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Webhook Payload Diff</h1>
+  <p class="sub">Paste two JSON payloads to see added, removed and type-changed fields as JSON paths. Share comparison rules via the URL hash.</p>
+</header>
+
+<main>
+  <section class="panes">
+    <div class="pane">
+      <label for="left">Payload A (working)</label>
+      <textarea id="left" spellcheck="false" placeholder='{"id": 1, "event": "ok"}'></textarea>
+    </div>
+    <div class="pane">
+      <label for="right">Payload B (failing)</label>
+      <textarea id="right" spellcheck="false" placeholder='{"id": 2, "event": "fail"}'></textarea>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="compare" type="button">Compare</button>
+    <button id="sample" type="button" class="ghost">Load sample</button>
+    <label class="toggle">
+      <input type="checkbox" id="ignoreVolatile" checked>
+      Ignore volatile keys
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="ignoreCase">
+      Case-insensitive key match
+    </label>
+  </section>
+
+  <section class="ignore-list">
+    <label for="ignoreKeys">Ignore keys (comma separated, matched at any depth)</label>
+    <input id="ignoreKeys" type="text" placeholder="timestamp, id, request_id">
+    <div class="row">
+      <button id="applyIgnore" type="button" class="ghost">Apply &amp; share</button>
+      <button id="resetIgnore" type="button" class="ghost">Reset</button>
+      <span id="shareStatus" class="status"></span>
+    </div>
+  </section>
+
+  <section id="error" class="error" hidden></section>
+
+  <section class="results">
+    <div class="summary" id="summary"></div>
+    <div class="groups">
+      <div class="group">
+        <h2>Added <span id="countAdded" class="count">0</span></h2>
+        <ul id="listAdded" class="list"></ul>
+      </div>
+      <div class="group">
+        <h2>Removed <span id="countRemoved" class="count">0</span></h2>
+        <ul id="listRemoved" class="list"></ul>
+      </div>
+      <div class="group">
+        <h2>Type changed <span id="countChanged" class="count">0</span></h2>
+        <ul id="listChanged" class="list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Runs fully offline. Comparison rules are stored in the URL hash so you can share them.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
